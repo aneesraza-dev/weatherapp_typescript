@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App · Bootstrap CDN</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    body {
+      background: linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      padding: 1rem;
+    }
+    .weather-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      box-shadow: 0 25px 40px -12px rgba(0, 20, 30, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      padding: 1.8rem 2rem 2rem;
+      max-width: 700px;
+      width: 100%;
+      transition: all 0.2s;
+    }
+    .weather-icon-large {
+      font-size: 4rem;
+      color: #0a4b7a;
+      line-height: 1;
+      filter: drop-shadow(2px 4px 8px rgba(0,80,120,0.2));
+    }
+    .field-label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1e4f6b;
+      opacity: 0.75;
+      margin-bottom: 0.25rem;
+    }
+    .field-value {
+      font-weight: 600;
+      font-size: 1.25rem;
+      background: #ffffffd9;
+      padding: 0.6rem 1.2rem;
+      border-radius: 2.5rem;
+      border: 1px solid #cde3f0;
+      box-shadow: inset 0 1px 4px #00000008, 0 8px 12px -8px #1e3b4b20;
+      word-break: break-word;
+    }
+    .temperature-value {
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #0b2e40, #1d5a7a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      padding: 0.2rem 0 0.2rem 0.5rem;
+      line-height: 1.2;
+    }
+    .weather-icon-badge {
+      background: #ffffffc0;
+      border-radius: 50%;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 16px -6px #1e5f7a30;
+    }
+    .btn-weather {
+      background: #1d5a7a;
+      border: none;
+      border-radius: 3rem;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: white;
+      transition: 0.2s;
+      box-shadow: 0 10px 18px -8px #0d3f57;
+    }
+    .btn-weather:hover {
+      background: #0e3f57;
+      transform: scale(1.01);
+      box-shadow: 0 14px 22px -10px #0a2e40;
+    }
+    .form-control {
+      border-radius: 3rem;
+      border: 1px solid #b8d7e9;
+      padding: 0.8rem 1.5rem;
+      background: white;
+      font-size: 1rem;
+      box-shadow: inset 0 2px 8px #00000008, 0 6px 10px -6px #1e3b4b30;
+    }
+    .form-control:focus {
+      border-color: #1d5a7a;
+      box-shadow: 0 0 0 0.2rem #1d5a7a40, inset 0 1px 6px #0000000c;
+    }
+    .weather-fields-container {
+      background: #f0f7fcb0;
+      border-radius: 2rem;
+      padding: 1.2rem 1.2rem 0.4rem 1.2rem;
+      margin-top: 1.8rem;
+      border: 1px dashed #aac9dd;
+    }
+    .wind-icon {
+      color: #2b6e8f;
+    }
+  </style>
+</head>
+<body>
+
+<div class="weather-card">
+  <div class="d-flex align-items-center gap-3 mb-4">
+    <div class="weather-icon-badge">
+      <i class="fas fa-cloud-sun weather-icon-large" style="font-size: 2.4rem;"></i>
+    </div>
+    <h2 class="fw-bold m-0" style="color: #0a3142;">Weather<span style="color:#1d5a7a;">Now</span></h2>
+  </div>
+
+  <form id="weatherForm" class="row g-3 align-items-center">
+    <div class="col-12 col-md-8">
+      <label for="cityInput" class="visually-hidden">City name</label>
+      <input type="text" class="form-control" id="cityInput" placeholder="Enter city name" autocomplete="off">
+    </div>
+    <div class="col-12 col-md-4 d-grid">
+      <button type="submit" class="btn btn-weather">
+        <i class="fas fa-cloud-sun me-2"></i>Get Weather
+      </button>
+    </div>
+  </form>
+
+  <div class="weather-fields-container">
+    <div class="row g-3">
+      <div class="col-12 col-sm-6">
+        <div class="field-label"><i class="fas fa-city me-1"></i> City</div>
+        <div class="field-value" id="cityNameDisplay">—</div>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="field-label"><i class="fas fa-thermometer-half me-1"></i> Temperature</div>
+        <div class="field-value d-flex align-items-center">
+          <span id="temperatureDisplay" class="temperature-value">—</span>
+          <span id="tempUnit" class="ms-1 fs-5 text-secondary">°C</span>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="field-label"><i class="fas fa-cloud me-1"></i> Condition</div>
+        <div class="field-value" id="conditionDisplay">—</div>
+      </div>
+
+      <div class="col-12 col-sm-6">
+        <div class="field-label"><i class="fas fa-wind wind-icon me-1"></i> Winds</div>
+        <div class="field-value" id="windsDisplay">—</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="text-muted small text-center mt-3 mb-0 opacity-75">
+    <i class="fas fa-info-circle me-1"></i> Enter a city and press "Get Weather"
+  </p>
+</div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
